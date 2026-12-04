@@ -4,6 +4,10 @@
 > 把一台两级直齿圆柱齿轮减速器从**齿廓公式**算到 **STEP 实体 / DXF 图纸 / 渲染图**。
 > 齿轮的渐开线、变位、根切、重合度、啮合干涉全部由脚本计算，没有一处手工填写。
 
+> ⏱ **一天之内做完的。** 从第一行 prompt 到最终 commit 共 **1 小时 51 分 / 5 次提交**，
+> 中间返工 6 轮：键槽切穿齿圈、轴承凸出箱体、齿相位错、深度缓冲方向反了（错图看起来完全正常）。
+> 每一步的错、我的原话和修复都在 [`docs/vibe-coding-log.md`](docs/vibe-coding-log.md)。
+
 ![剖切总装](out/A_standard_i9/renders/02_iso_cut.png)
 
 [![build](https://github.com/littleyellowbicycle/vibe-cad-gearbox/actions/workflows/build.yml/badge.svg)](https://github.com/littleyellowbicycle/vibe-cad-gearbox/actions)
@@ -13,7 +17,7 @@
 
 `Python 3.12` · `CadQuery 2.5.2 / OCP 7.7.2` · `numpy 软光栅渲染` · `MIT`
 
-> CI 每天都会在干净的 Windows 机器上重装内核、跑数学单测、重新生成全部几何，
+> CI 在每次 push 时都会在干净的 Windows 机器上重装内核、跑数学单测、重新生成全部几何，
 > 并打包成 artifact ——“这些图是脚本跑出来的”不是说法，是可复现的结果。
 
 ---
