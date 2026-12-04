@@ -53,7 +53,8 @@ class Render:
         self.bg = np.array(bg, dtype=np.float32)
         self.W = width * ssaa
         self.H = height * ssaa
-        self.depth = np.full((self.H, self.W), np.inf, dtype=np.float32)
+        # 深度缓冲初始为 -inf：投影 z 越大 = 离相机越近，所以"更大"才通过测试
+        self.depth = np.full((self.H, self.W), -np.inf, dtype=np.float32)
         self.color = np.tile(self.bg, (self.H, self.W, 1)).astype(np.float32)
         self._rng = None
         self._proj = None
@@ -144,7 +145,7 @@ class Render:
                 continue
             zb = w0 * a[2] + w1 * b[2] + w2 * c[2]
             sub = self.depth[py[mask], px[mask]]
-            closer = zb[mask] < sub
+            closer = zb[mask] > sub          # z 越大离相机越近
             if not closer.any():
                 continue
             ysel = py[mask][closer]
@@ -169,7 +170,7 @@ class Render:
             er &= np.roll(np.roll(occ, dy, 0), dx, 1)
         silhouette = occ & ~er
         # 深度台阶：前后遮挡的硬边
-        df = np.where(occ, d, 1e6)
+        df = np.where(occ, d, -1e6)
         gy = np.abs(np.diff(df, axis=0, prepend=df[:1, :]))
         gx = np.abs(np.diff(df, axis=1, prepend=df[:, :1]))
         step = (np.maximum(gx, gy) > tol) & occ

@@ -1,4 +1,4 @@
-﻿"""装配层：把零件摆到正确位置、对齐齿相位、算爆炸视图偏移。
+"""装配层：把零件摆到正确位置、对齐齿相位、算爆炸视图偏移。
 
 这里最容易出错的是齿相位：齿轮 0 号齿如果正好顶在对面齿轮的齿上，
 装配图看着就"咬穿"了。space_phase/tooth_phase 就是为这件事准备的。
@@ -149,21 +149,26 @@ def build_assembly(spec: TrainSpec) -> Assembly:
 
 
 def explode_offsets(asm: Assembly) -> dict[str, tuple[float, float, float]]:
-    """爆炸图位移：箱体下沉、端盖外拉、齿轮沿轴分散、轴抬起。"""
+    """爆炸图位移：箱体整体拉向一侧、端盖/轴承沿轴向外拉、两级齿轮错开。
+
+    只让端盖"稍微挪一点"是看不出装配关系的——箱体必须让开，传动链才能露出来。
+    """
     out = {}
     L = asm.meta["outer_len"]
+    W = asm.meta["W"]
     for p in asm.parts:
         s = 1.0 if p.side == 1 else -1.0
         if p.kind == "housing":
-            out[p.name] = (0.0, 0.0, -L * 0.16)
+            out[p.name] = (0.0, -W * 1.15, -L * 0.22)
         elif p.kind == "cover":
-            out[p.name] = (s * L * 0.12, 0.0, 0.0)
+            out[p.name] = (s * L * 0.62, 0.0, 0.0)
         elif p.kind == "bearing":
-            out[p.name] = (s * L * 0.05, 0.0, 0.0)
+            out[p.name] = (s * L * 0.30, 0.0, 0.0)
         elif p.kind == "gear":
-            out[p.name] = (0.0, 0.0, L * 0.05)
+            # 第一级向 -X、第二级向 +X，两级沿轴分开
+            out[p.name] = (-L * 0.10, 0.0, 0.0) if p.name.startswith("S1") else (L * 0.12, 0.0, 0.0)
         elif p.kind == "shaft":
-            out[p.name] = (0.0, 0.0, -L * 0.04)
+            out[p.name] = (0.0, 0.0, -L * 0.03)
         else:
             out[p.name] = (0.0, 0.0, 0.0)
     return out

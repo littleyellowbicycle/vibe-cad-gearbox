@@ -64,8 +64,8 @@ def stage_contact(asm: Assembly, stage: int = 0) -> tuple[float, float, float]:
 
 def render_view(asm: Assembly, path, direction, *, size=(1500, 1050),
                 explode=False, hide_kinds=(), only_kinds=(), match: str | None = None,
-                zoom=1.0, section_y0: float | None = None, tol=0.25,
-                title="", subtitle="", offsets=None,
+                zoom=1.0, section_y0: float | None = None, section_x0: float | None = None,
+                tol=0.25, title="", subtitle="", offsets=None,
                 focus_stage: int | None = None, span: float | None = None):
     parts = asm.parts
     if only_kinds:
@@ -81,10 +81,18 @@ def render_view(asm: Assembly, path, direction, *, size=(1500, 1050),
     all_v = []
     for p in parts:
         shape = p
-        if section_y0 is not None and p.kind == "housing":
-            box = (cq.Workplane("XY").box(2000, 1000, 2000, centered=(True, True, True))
-                   .translate((0, section_y0 - 500, 0)))
-            shape = type(p)(p.name, p.shape.intersect(box), p.color, p.kind, p.material)
+        if (section_y0 is not None or section_x0 is not None) and p.kind in ("housing", "cover"):
+            # 剖切只切箱体与端盖，齿轮保留完整形态
+            if section_x0 is not None:
+                # 沿 X 切掉前端墙：相机在 -X，切掉近侧端盖与端墙，直接看进箱内
+                x_cut = (asm.meta["gear_x"][0] + 1.0) if section_x0 == "front" else float(section_x0)
+                box = (cq.Workplane("XY").box(4000, 3000, 3000, centered=(True, True, True))
+                       .translate((x_cut + 2000, 0, 0)))
+            else:
+                # 沿 Y 切掉一半（纵向剖）：相机在 -Y 一侧，保留 +Y 半边才看得进箱内
+                box = (cq.Workplane("XY").box(4000, 1600, 3000, centered=(True, True, True))
+                       .translate((0, section_y0 + 800, 0)))
+            shape = type(p)(p.name, p.shape.intersect(box), p.color, p.kind, p.material, p.side)
         try:
             v, f = tessellate(shape, tol)
         except Exception as e:
@@ -121,9 +129,9 @@ VIEWS = {
     "iso_cut":  dict(direction=(1.35, -1.55, 0.95), section_y0=0.0, title="剖切总装 · 内部传动"),
     "axial":    dict(direction=(-1.0, 0.17, 0.085), match="S1 ", zoom=1.15,
                      title="第一级齿轮副 · 啮合状态"),
-    "section":  dict(direction=(-1.0, 0.0, 0.0), section_y0=0.0,
+    "section":  dict(direction=(-1.0, 0.10, 0.06), section_x0="front",
                      title="箱内传动 · 剖视"),
     "explode":  dict(direction=(1.15, -1.9, 0.95), explode=True, title="爆炸图 · 零件构成"),
-    "detail":   dict(direction=(-1.0, 0.17, 0.085), match="S1 ", focus_stage=0, span=64,
+    "detail":   dict(direction=(-1.0, 0.17, -0.11), match="S1 ", focus_stage=0, span=90,
                      title="齿形细节 · 渐开线啮合"),
 }
