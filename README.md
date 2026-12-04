@@ -8,7 +8,9 @@
 > 中间返工 6 轮：键槽切穿齿圈、轴承凸出箱体、齿相位错、深度缓冲方向反了（错图看起来完全正常）。
 > 每一步的错、我的原话和修复都在 [`docs/vibe-coding-log.md`](docs/vibe-coding-log.md)。
 
-![剖切总装](out/A_standard_i9/renders/02_iso_cut.png)
+![六个机位 · 一个「看起来完全正常」的 bug](docs/demo.gif)
+
+*以上六张图 + 那次深度缓冲的对照，全部由 `build.py` 脚本生成；画面里没有一张是手工画的。*
 
 [![build](https://github.com/littleyellowbicycle/vibe-cad-gearbox/actions/workflows/build.yml/badge.svg)](https://github.com/littleyellowbicycle/vibe-cad-gearbox/actions)
 > **一份 8 页的作品集 PDF**：[`portfolio/portfolio.pdf`](portfolio/portfolio.pdf)
