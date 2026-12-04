@@ -6,7 +6,11 @@
 
 ![剖切总装](out/A_standard_i9/renders/02_iso_cut.png)
 
+[![build](https://github.com/littleyellowbicycle/vibe-cad-gearbox/actions/workflows/build.yml/badge.svg)](https://github.com/littleyellowbicycle/vibe-cad-gearbox/actions)
 `Python 3.12` · `CadQuery 2.5.2 / OCP 7.7.2` · `numpy 软光栅渲染` · `MIT`
+
+> CI 每天都会在干净的 Windows 机器上重装内核、跑数学单测、重新生成全部几何，
+> 并打包成 artifact ——“这些图是脚本跑出来的”不是说法，是可复现的结果。
 
 ---
 
