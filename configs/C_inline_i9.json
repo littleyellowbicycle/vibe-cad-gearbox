@@ -1,0 +1,14 @@
+{
+  "name": "C · 同轴输出 i=9",
+  "module": 2.0,
+  "pressure_angle_deg": 20.0,
+  "torque_in_nm": 20.0,
+  "rpm_in": 1500.0,
+  "wall": 6.0,
+  "clearance": 6.0,
+  "bearing_series": "62",
+  "stages": [
+    { "z_pinion": 17, "z_wheel": 51, "x_pinion": 0.10, "x_wheel": 0.0, "face_width": 20.0 },
+    { "z_pinion": 17, "z_wheel": 51, "x_pinion": 0.10, "x_wheel": 0.0, "face_width": 20.0 }
+  ]
+}

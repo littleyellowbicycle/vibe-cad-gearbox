@@ -1,0 +1,18 @@
+# 运行时依赖（版本已锁定：OCP 8.x 需要 vtk，会拖重整个环境；
+# cadquery 2.5.2 + OCP 7.7.2 是当前最稳的组合）
+numpy>=2.0,<3
+pillow>=10
+cadquery==2.5.2
+cadquery-ocp==7.7.2
+ezdxf>=1.3
+nlopt>=2.9
+casadi>=3.6
+multimethod>=1.11
+typish>=1.9
+path>=17
+pyparsing>=3
+typing-extensions>=4
+
+# 说明：本机 pip 在解析上述依赖树时会 CPU 空转，
+# 因此仓库提供 scripts/bootstrap_venv.py（自己取 wheel 并解压），
+# 30 秒装完，不依赖 pip 的解析器。CI 里也用这个脚本。

@@ -1,0 +1,14 @@
+{
+  "name": "B · 紧凑高传动比 i≈12.6",
+  "module": 1.5,
+  "pressure_angle_deg": 20.0,
+  "torque_in_nm": 12.0,
+  "rpm_in": 1500.0,
+  "wall": 5.0,
+  "clearance": 5.0,
+  "bearing_series": "62",
+  "stages": [
+    { "z_pinion": 15, "z_wheel": 63, "x_pinion": 0.42, "x_wheel": 0.0, "face_width": 16.0 },
+    { "z_pinion": 17, "z_wheel": 51, "x_pinion": 0.30, "x_wheel": 0.0, "face_width": 16.0 }
+  ]
+}

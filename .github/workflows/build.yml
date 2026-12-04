@@ -1,0 +1,39 @@
+name: build
+
+# 这个 CI 的作用不是"跑测试"，是证明**这套脚本在干净的机器上真的能长出几何**：
+# 每次 push 都重新安装 CadQuery、跑数学单测、重新生成全部几何与图纸。
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 安装 CAD 内核（自建 wheel 安装器）
+        run: python scripts/bootstrap_venv.py
+
+      - name: 数学层单测
+        run: .venv\Scripts\python tests\test_gear.py
+
+      - name: 生成全部几何（STEP / STL / DXF / SVG / 报告）
+        run: .venv\Scripts\python build.py --no-render
+
+      - name: 上传产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: gearbox-step-and-drawings
+          path: |
+            out/**/step/*.step
+            out/**/dxf/*.dxf
+            out/**/svg/*.svg
+            out/**/spec.md
+            out/comparison.md

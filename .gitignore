@@ -1,0 +1,9 @@
+﻿.venv/
+__pycache__/
+*.pyc
+_wheels/
+pip-*/
+_*.py
+install.log
+out/**/step/*.step
+out/**/stl/*.stl

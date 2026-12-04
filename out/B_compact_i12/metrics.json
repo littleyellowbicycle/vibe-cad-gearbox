@@ -1,0 +1,269 @@
+{
+  "spec": {
+    "name": "B · 紧凑高传动比 i≈12.6",
+    "module": 1.5,
+    "alpha_deg": 20.0,
+    "stage1": {
+      "pinion": {
+        "name": "S1小齿轮",
+        "z": 15,
+        "m": 1.5,
+        "x": 0.42,
+        "d": 22.5,
+        "da": 26.76,
+        "df": 20.01,
+        "db": 21.143,
+        "b": 16.0,
+        "s": 2.815,
+        "undercut": false,
+        "x_min": 0.123
+      },
+      "wheel": {
+        "name": "S1大齿轮",
+        "z": 63,
+        "m": 1.5,
+        "x": 0.0,
+        "d": 94.5,
+        "da": 97.5,
+        "df": 90.75,
+        "db": 88.801,
+        "b": 16.0,
+        "s": 2.356,
+        "undercut": false,
+        "x_min": 0.0
+      },
+      "ratio": 4.2,
+      "a_ref": 58.5,
+      "a": 59.13,
+      "alpha_w_deg": 21.615,
+      "epsilon_alpha": 1.479,
+      "Ft_N": 1066.7,
+      "sigma_b_MPa": 155.1,
+      "sigma_H_MPa": 363.5,
+      "interference": [],
+      "ok": true
+    },
+    "stage2": {
+      "pinion": {
+        "name": "S2小齿轮",
+        "z": 17,
+        "m": 1.5,
+        "x": 0.3,
+        "d": 25.5,
+        "da": 29.4,
+        "df": 22.65,
+        "db": 23.962,
+        "b": 16.0,
+        "s": 2.684,
+        "undercut": false,
+        "x_min": 0.006
+      },
+      "wheel": {
+        "name": "S2大齿轮",
+        "z": 51,
+        "m": 1.5,
+        "x": 0.0,
+        "d": 76.5,
+        "da": 79.5,
+        "df": 72.75,
+        "db": 71.886,
+        "b": 16.0,
+        "s": 2.356,
+        "undercut": false,
+        "x_min": 0.0
+      },
+      "ratio": 3.0,
+      "a_ref": 51.0,
+      "a": 51.45,
+      "alpha_w_deg": 21.334,
+      "epsilon_alpha": 1.53,
+      "Ft_N": 941.2,
+      "sigma_b_MPa": 129.6,
+      "sigma_H_MPa": 332.9,
+      "interference": [],
+      "ok": true
+    },
+    "total_ratio": 12.6,
+    "torque_in_Nm": 12.0,
+    "torque_out_Nm": 151.2,
+    "rpm_in": 1500.0,
+    "rpm_out": 119.0,
+    "shaft_d_mm": [
+      15,
+      25,
+      35
+    ],
+    "bearings": [
+      {
+        "code": "6203",
+        "d": 17,
+        "D": 40,
+        "B": 12
+      },
+      {
+        "code": "6205",
+        "d": 25,
+        "D": 52,
+        "B": 15
+      },
+      {
+        "code": "6207",
+        "d": 35,
+        "D": 72,
+        "B": 17
+      }
+    ],
+    "axis_positions": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        -59.13
+      ],
+      [
+        0.0,
+        -7.68
+      ]
+    ],
+    "ok": true
+  },
+  "mass_kg": 10.625,
+  "meta": {
+    "outer_len": 87.0,
+    "inner_len": 47.0,
+    "W": 117.5,
+    "H": 159.95,
+    "t": 5.0,
+    "z_center": -37.91,
+    "gear_x": [
+      20.0,
+      46.0
+    ],
+    "x0": 0.0,
+    "foot_h": 10.0
+  },
+  "bom": [
+    {
+      "name": "箱体 Housing",
+      "kind": "housing",
+      "volume_cm3": 721.62,
+      "mass_kg": 5.196
+    },
+    {
+      "name": "S1 pinion z=15",
+      "kind": "gear",
+      "volume_cm3": 3.08,
+      "mass_kg": 0.024
+    },
+    {
+      "name": "S1 wheel z=63",
+      "kind": "gear",
+      "volume_cm3": 122.76,
+      "mass_kg": 0.964
+    },
+    {
+      "name": "S2 pinion z=17",
+      "kind": "gear",
+      "volume_cm3": 1.18,
+      "mass_kg": 0.009
+    },
+    {
+      "name": "S2 wheel z=51",
+      "kind": "gear",
+      "volume_cm3": 83.24,
+      "mass_kg": 0.653
+    },
+    {
+      "name": "轴 1",
+      "kind": "shaft",
+      "volume_cm3": 22.15,
+      "mass_kg": 0.174
+    },
+    {
+      "name": "轴 2",
+      "kind": "shaft",
+      "volume_cm3": 58.97,
+      "mass_kg": 0.463
+    },
+    {
+      "name": "轴 3",
+      "kind": "shaft",
+      "volume_cm3": 113.53,
+      "mass_kg": 0.891
+    },
+    {
+      "name": "轴承 6203 #1-1",
+      "kind": "bearing",
+      "volume_cm3": 10.88,
+      "mass_kg": 0.085
+    },
+    {
+      "name": "端盖 Ø56 #1-1",
+      "kind": "cover",
+      "volume_cm3": 14.67,
+      "mass_kg": 0.106
+    },
+    {
+      "name": "轴承 6203 #1-2",
+      "kind": "bearing",
+      "volume_cm3": 10.88,
+      "mass_kg": 0.085
+    },
+    {
+      "name": "端盖 Ø56 #1-2",
+      "kind": "cover",
+      "volume_cm3": 14.67,
+      "mass_kg": 0.106
+    },
+    {
+      "name": "轴承 6205 #2-1",
+      "kind": "bearing",
+      "volume_cm3": 21.56,
+      "mass_kg": 0.169
+    },
+    {
+      "name": "端盖 Ø68 #2-1",
+      "kind": "cover",
+      "volume_cm3": 20.91,
+      "mass_kg": 0.151
+    },
+    {
+      "name": "轴承 6205 #2-2",
+      "kind": "bearing",
+      "volume_cm3": 21.56,
+      "mass_kg": 0.169
+    },
+    {
+      "name": "端盖 Ø68 #2-2",
+      "kind": "cover",
+      "volume_cm3": 20.91,
+      "mass_kg": 0.151
+    },
+    {
+      "name": "轴承 6207 #3-1",
+      "kind": "bearing",
+      "volume_cm3": 46.53,
+      "mass_kg": 0.365
+    },
+    {
+      "name": "端盖 Ø88 #3-1",
+      "kind": "cover",
+      "volume_cm3": 34.66,
+      "mass_kg": 0.25
+    },
+    {
+      "name": "轴承 6207 #3-2",
+      "kind": "bearing",
+      "volume_cm3": 46.53,
+      "mass_kg": 0.365
+    },
+    {
+      "name": "端盖 Ø88 #3-2",
+      "kind": "cover",
+      "volume_cm3": 34.66,
+      "mass_kg": 0.25
+    }
+  ]
+}
