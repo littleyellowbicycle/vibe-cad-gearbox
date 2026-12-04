@@ -11,6 +11,10 @@ on:
 jobs:
   build:
     runs-on: windows-latest
+    # Windows runner 的控制台是 cp1252，脚本会打中文，必须显式指定 UTF-8
+    env:
+      PYTHONUTF8: "1"
+      PYTHONIOENCODING: "utf-8"
     steps:
       - uses: actions/checkout@v4
 

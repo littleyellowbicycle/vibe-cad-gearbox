@@ -59,6 +59,13 @@ ROOT = Path(__file__).resolve().parent.parent
 VENV = ROOT / ".venv"
 CACHE = ROOT / "_wheels"
 
+# Windows 控制台默认 cp1252，本脚本会打中文；先兜底成 UTF-8（CI 上尤其必要）
+for _s in (sys.stdout, sys.stderr):
+    try:
+        _s.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
+
 
 def site_packages(venv: Path) -> Path:
     return venv / ("Lib/site-packages" if sys.platform == "win32" else "lib/python3.12/site-packages")
