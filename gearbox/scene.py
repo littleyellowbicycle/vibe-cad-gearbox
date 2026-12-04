@@ -1,4 +1,4 @@
-﻿"""场景层：三角化 + 出图（等轴测 / 正面 / 剖视 / 爆炸）。
+"""场景层：三角化 + 出图（等轴测 / 正面 / 剖视 / 爆炸）。
 
 渲染用的是 render.py 里的软光栅，不需要 OpenGL；同一套代码在 CI 上也能出图。
 """
@@ -66,7 +66,8 @@ def render_view(asm: Assembly, path, direction, *, size=(1500, 1050),
                 explode=False, hide_kinds=(), only_kinds=(), match: str | None = None,
                 zoom=1.0, section_y0: float | None = None, section_x0: float | None = None,
                 tol=0.25, title="", subtitle="", offsets=None,
-                focus_stage: int | None = None, span: float | None = None):
+                focus_stage: int | None = None, span: float | None = None,
+                depth_gt: bool = True):
     parts = asm.parts
     if only_kinds:
         parts = [p for p in parts if p.kind in only_kinds]
@@ -108,7 +109,7 @@ def render_view(asm: Assembly, path, direction, *, size=(1500, 1050),
         raise RuntimeError("no geometry to render")
 
     allv = np.vstack(all_v)
-    r = Render(*size, ssaa=2)
+    r = Render(*size, ssaa=2, depth_gt=depth_gt)
     focus = stage_contact(asm, focus_stage) if focus_stage is not None else None
     r.set_camera(allv, np.asarray(direction, dtype=float), zoom=zoom,
                  focus=focus, span=span)

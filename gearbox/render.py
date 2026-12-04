@@ -44,17 +44,24 @@ def shade(normals: np.ndarray, base_rgb, key=np.array([0.45, -0.35, 0.82]),
 
 
 class Render:
-    """一次渲染的中间结果，可复用于合成与导出。"""
+    """一次渲染的中间结果，可复用于合成与导出。
 
-    def __init__(self, width=1400, height=1000, ssaa=2, bg=(247, 247, 249)):
+    depth_gt=True 为正确行为（投影 z 越大 = 离相机越近）。
+    置为 False 可复现修正前的错误行为（渲染出物体内表面），仅供教学/复盘截图使用。
+    """
+
+    def __init__(self, width=1400, height=1000, ssaa=2, bg=(247, 247, 249),
+                 depth_gt: bool = True):
         self.w = width
         self.h = height
         self.ssaa = ssaa
         self.bg = np.array(bg, dtype=np.float32)
+        self.depth_gt = depth_gt
         self.W = width * ssaa
         self.H = height * ssaa
         # 深度缓冲初始为 -inf：投影 z 越大 = 离相机越近，所以"更大"才通过测试
-        self.depth = np.full((self.H, self.W), -np.inf, dtype=np.float32)
+        self.depth = np.full((self.H, self.W),
+                             -np.inf if depth_gt else np.inf, dtype=np.float32)
         self.color = np.tile(self.bg, (self.H, self.W, 1)).astype(np.float32)
         self._rng = None
         self._proj = None
@@ -145,7 +152,7 @@ class Render:
                 continue
             zb = w0 * a[2] + w1 * b[2] + w2 * c[2]
             sub = self.depth[py[mask], px[mask]]
-            closer = zb[mask] > sub          # z 越大离相机越近
+            closer = zb[mask] > sub if self.depth_gt else zb[mask] < sub
             if not closer.any():
                 continue
             ysel = py[mask][closer]

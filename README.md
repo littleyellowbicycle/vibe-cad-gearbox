@@ -7,6 +7,10 @@
 ![剖切总装](out/A_standard_i9/renders/02_iso_cut.png)
 
 [![build](https://github.com/littleyellowbicycle/vibe-cad-gearbox/actions/workflows/build.yml/badge.svg)](https://github.com/littleyellowbicycle/vibe-cad-gearbox/actions)
+> **一份 8 页的作品集 PDF**：[`portfolio/portfolio.pdf`](portfolio/portfolio.pdf)
+> —— 把「过程」（含三组失败态/修复态对照截图）和「结果」装在一份文件里，可直接投递。
+> 源文件在 `portfolio/build_portfolio.py`（HTML → Edge 无头打印 → PDF），改完重跑即可。
+
 `Python 3.12` · `CadQuery 2.5.2 / OCP 7.7.2` · `numpy 软光栅渲染` · `MIT`
 
 > CI 每天都会在干净的 Windows 机器上重装内核、跑数学单测、重新生成全部几何，
