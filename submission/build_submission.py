@@ -208,7 +208,7 @@ def page2() -> str:
 <section class="page">
   <div class="pad">
     {head(2, 4, "作品提交表 · 续", "产出流程与交互方式",
-          "11 轮迭代 · 5 个真实 bug<br>过程可追溯")}
+          "11 轮对话 · 其中 6 轮看图返工<br>5 个 bug 被抓出来")}
 
     <div class="field full" style="margin-bottom:3.4mm;">
       <div class="flabel">⑥ Vibe Coding 产出流程 / Skill 说明</div>
@@ -220,7 +220,7 @@ def page2() -> str:
         ③ 实体层（齿轮/阶梯轴/轴承/端盖/箱体，OCP 布尔运算）；
         ④ 装配层（三轴布局、齿相位对齐、箱体挖孔、爆炸位移）；
         ⑤ 出图层（6 机位软光栅渲染、手写 DXF R12、SVG 工程图、Markdown 报告）；
-        ⑥ 跑 → 出图 → 读图挑错 → 改 → 重出，共 <b>11 轮</b>。<br>
+        ⑥ 跑 → 出图 → 读图挑错 → 改 → 重出，共 <b>11 轮对话迭代，其中 6 轮是看图返工</b>。<br>
         <b>输出</b>：STEP / STL / DXF / SVG / 6 PNG / <span class="mono">spec.md</span> +
         <span class="mono">metrics.json</span> / 8 页作品集 PDF。<br>
         <b>自建工具脚本</b>：<span class="mono">bootstrap_venv.py</span>（绕过 pip 依赖解析、手工重定位 OCP 的
@@ -385,7 +385,7 @@ def page4() -> str:
         ("轴承比端壁厚", "端墙取 6 mm，但 6204 宽 14 mm，轴承凸出箱体", "t_end 由轴承宽反推 = B+3"),
         ("齿廓自交", "齿根圆弧走反，最大边长 8.6 mm（正常 &lt; 3 mm）", "重排点序 + 接缝去重"),
         ("深度缓冲方向反", "写成「越小越近」，每帧画内表面；双面光照让它看起来正常", "缓冲 -inf、z 大者胜"),
-        ("剖切侧切反", "切掉远侧，看到的是切面背面，画面仍是实心", "剖切方向与相机绑定"),
+        ("相机 / 剖切方向", "沿 Y 看到的是齿轮侧边；剖切又切错侧。顺带证伪了齿相位错——布尔求交 380→0.26 mm³", "机位与剖切侧都跟相机绑定"),
     ]
     bug_rows = "".join(
         f'<tr><td style="width:22%; font-weight:700; padding:1.5mm 2mm;">{a}</td>'
